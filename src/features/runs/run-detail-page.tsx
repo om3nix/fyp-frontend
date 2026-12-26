@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Background, Controls, ReactFlow } from '@xyflow/react';
+import { Background, Controls, Position, ReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { ArrowLeft, RotateCcw, Square, Trash2, GitBranch, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -80,7 +80,7 @@ function RunGraph({ run, onSelect }: { run: RunDetail; onSelect: (id: string) =>
   const nodes = graph.data.graph.nodes.map((node, index) => {
     const step = run.steps.filter(step => step.nodeId === node.id).sort((a, b) => b.iteration - a.iteration)[0];
     const border = !step ? '#d4d0c7' : step.status === 'SUCCEEDED' ? '#36846a' : step.status === 'FAILED' ? '#d2472f' : step.status === 'WAITING_APPROVAL' ? '#b8851e' : '#8c9792';
-    return { id: node.id, position: node.position ?? { x: index * 240, y: 0 }, data: { label: <div className="grid gap-1 text-xs"><strong>{node.label ?? node.id}</strong><span>{node.type}{step ? ` · #${step.iteration}` : ''}</span>{step && <RunStatusBadge status={step.status} />}</div> }, style: { border: `2px solid ${border}`, borderRadius: 12, background: '#fffefa', width: 190 }, selectable: !!step };
+    return { id: node.id, position: node.position ?? { x: index * 240, y: 0 }, sourcePosition: Position.Right, targetPosition: Position.Left, data: { label: <div className="grid gap-1 text-xs"><strong>{node.label ?? node.id}</strong><span>{node.type}{step ? ` · #${step.iteration}` : ''}</span>{step && <RunStatusBadge status={step.status} />}</div> }, style: { border: `2px solid ${border}`, borderRadius: 12, background: '#fffefa', width: 190 }, selectable: !!step };
   });
   const edges = graph.data.graph.edges.map(edge => {
     const taken = run.steps.some(step => step.nodeId === edge.source && step.handles.includes(edge.sourceHandle ?? 'out'));

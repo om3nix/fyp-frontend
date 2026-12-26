@@ -232,7 +232,7 @@ export function AgentOverviewTab() {
             {config.tools.toolIds.length === 0
               ? 'No tools granted.'
               : `${pluralize(config.tools.toolIds.length, 'tool')} granted, up to ${pluralize(config.tools.maxIterations, 'round')} per answer.`}
-            <span className="mt-1 block text-[12.5px] text-muted">Tools are managed in a later release; calls show up in conversations.</span>
+            <span className="mt-1 block text-[12.5px] text-muted">Choose them under Configure; every call shows up in conversations.</span>
           </CardBody>
         </Card>
       </div>

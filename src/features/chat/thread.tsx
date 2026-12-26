@@ -226,7 +226,7 @@ export function OwnerThread({ conversation }: { conversation: Conversation }) {
             }}
             agent={agent.data ?? null}
             placeholder={`Ask ${agentName}…`}
-            autoFocus={!handoff}
+            autoFocus
             error={settingsError}
           />
         </div>

@@ -15,6 +15,8 @@ interface TagInputProps {
   disabled?: boolean;
   /** Monospace chips, for addresses and ranges. */
   mono?: boolean;
+  /** Entries may hold several words: space does not end an entry, and pasted lists split on lines, commas and semicolons. */
+  multiWord?: boolean;
   className?: string;
   'aria-label'?: string;
 }
@@ -33,6 +35,7 @@ export function TagInput({
   placeholder,
   disabled,
   mono,
+  multiWord,
   className,
   'aria-label': ariaLabel,
 }: TagInputProps) {
@@ -70,7 +73,7 @@ export function TagInput({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter' || event.key === ',' || event.key === ' ' || (event.key === 'Tab' && draft.trim())) {
+    if (event.key === 'Enter' || event.key === ',' || (event.key === ' ' && (!multiWord || !draft.trim())) || (event.key === 'Tab' && draft.trim())) {
       if (!draft.trim()) {
         if (event.key !== 'Tab' && event.key !== 'Enter') event.preventDefault();
         return;
@@ -85,9 +88,10 @@ export function TagInput({
 
   const onPaste = (event: ClipboardEvent<HTMLInputElement>) => {
     const text = event.clipboardData.getData('text');
-    if (!/[\s,;]/.test(text)) return;
+    const separator = multiWord ? /[\r\n,;]+/ : /[\s,;]+/;
+    if (!separator.test(text)) return;
     event.preventDefault();
-    setDraft(commit(text.split(/[\s,;]+/)));
+    setDraft(commit(text.split(separator)));
   };
 
   const remove = (entry: string) => {

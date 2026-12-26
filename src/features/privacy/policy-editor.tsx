@@ -358,6 +358,7 @@ export function PolicyEditor({
               <TermList terms={draft.allowList} empty="No exceptions." />
             ) : (
               <TagInput
+                multiWord
                 value={draft.allowList}
                 onChange={(terms) => set('allowList', terms)}
                 max={MAX_TERMS}
@@ -388,6 +389,7 @@ export function PolicyEditor({
               <TermList terms={draft.denyList} empty="No private terms." />
             ) : (
               <TagInput
+                multiWord
                 value={draft.denyList}
                 onChange={(terms) => set('denyList', terms)}
                 max={MAX_TERMS}

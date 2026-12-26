@@ -22,6 +22,7 @@ import { Card, CardBody, CardHeader, DetailRow } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/misc';
 import { authApi } from '@/lib/api/endpoints';
 import { hasCode } from '@/lib/api/errors';
+import { workflowKeys, workflowsApi } from '@/lib/api/workflows';
 import type { PermissionDefinition } from '@/lib/api/types';
 import { formatBytes, sumBytes } from '@/lib/knowledge/files';
 import { useDocumentTitle } from '@/lib/hooks';
@@ -99,6 +100,13 @@ function GettingStarted() {
   const hasDocuments = knowledgeBases.list.some((knowledgeBase) => knowledgeBase.stats.documents > 0);
   const agents = useQuery({ ...agentsQuery(workspace.id, { page: 1, limit: 1 }), enabled: can('agent:read') });
   const hasAgents = (agents.data?.pagination.totalItems ?? 0) > 0;
+  const workflowFilters = { page: 1, limit: 1 };
+  const workflows = useQuery({
+    queryKey: workflowKeys.list(workspace.id, workflowFilters),
+    queryFn: ({ signal }) => workflowsApi.list(workspace.id, workflowFilters, signal),
+    enabled: can('workflow:read'),
+  });
+  const hasWorkflows = (workflows.data?.pagination.totalItems ?? 0) > 0;
 
   const resend = async () => {
     if (!me) return;
@@ -192,7 +200,7 @@ function GettingStarted() {
       icon: <GitBranch />,
       title: 'Design a workflow',
       description: 'Chain agents and tools on a visual canvas.',
-      state: 'todo',
+      state: hasWorkflows ? 'done' : workflows.isPending ? 'loading' : 'todo',
       action: <Button asChild variant="secondary" size="sm"><Link to={`/w/${workspace.slug}/workflows`}>Open workflows</Link></Button>,
     } satisfies ChecklistItem] : []),
   ];

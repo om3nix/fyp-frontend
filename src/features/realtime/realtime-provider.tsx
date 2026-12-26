@@ -50,9 +50,11 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
       },
       notification: event => {
         const kind = event.data.kind;
-        if (kind === 'agent_email') toast.info('Agent email sent');
-        else if (kind === 'agent.circuit_opened') { toast.warning('An agent has been paused', { description: 'Review its circuit breaker in Governance.' }); refresh('circuits', 'circuit'); }
-        else { toast.warning(kind === 'quota.exhausted' ? 'Token quota exhausted' : 'Token quota threshold reached', { description: 'Review consumption in Governance.' }); refresh('quotas', 'quota'); }
+        // A page load replays recent notifications: refresh the data, but don't announce old news again.
+        const fresh = Date.now() - Date.parse(event.at) < 60_000;
+        if (kind === 'agent_email') { if (fresh) toast.info('Agent email sent'); }
+        else if (kind === 'agent.circuit_opened') { if (fresh) toast.warning('An agent has been paused', { description: 'Review its circuit breaker in Governance.' }); refresh('circuits', 'circuit'); }
+        else { if (fresh) toast.warning(kind === 'quota.exhausted' ? 'Token quota exhausted' : 'Token quota threshold reached', { description: 'Review consumption in Governance.' }); refresh('quotas', 'quota'); }
       },
     });
     // The setter is an external subscription initialisation, scheduled after setup.

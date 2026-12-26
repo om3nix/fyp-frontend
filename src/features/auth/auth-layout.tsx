@@ -57,14 +57,14 @@ function BrandPanel() {
             Your private <em className="text-brand-700">AI command</em> center.
           </h1>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft">
-            Deploy agents that work with your most sensitive data, entirely inside your own infrastructure.
+            Deploy agents that work with your most sensitive data, without the model ever seeing the real values.
           </p>
 
           <DataPath className="mt-8" />
 
           <ul className="mt-8 grid gap-3.5">
             <Feature icon={<ShieldCheck />} title="Data sovereignty">
-              Documents, prompts and answers stay on hardware you control.
+              Documents and chats are encrypted and isolated per workspace.
             </Feature>
             <Feature icon={<Bot />} title="Custom AI agents">
               Digital employees with their own persona, knowledge and tools.
@@ -96,7 +96,7 @@ function Feature({ icon, title, children }: { icon: ReactNode; title: string; ch
 
 /**
  * What happens to a sentence on its way to the model: the PII Redaction Engine
- * masks it before a locally hosted LLM ever sees it.
+ * masks it before any model sees it.
  */
 function DataPath({ className }: { className?: string }) {
   return (
@@ -107,9 +107,9 @@ function DataPath({ className }: { className?: string }) {
       <figcaption className="mb-4 flex items-center justify-between text-[11px] font-medium tracking-[0.08em] text-faint uppercase">
         <span className="inline-flex items-center gap-1.5">
           <Lock className="size-3" aria-hidden />
-          Inside your network
+          How your data is protected
         </span>
-        <span className="font-mono tracking-normal normal-case">0 bytes to third parties</span>
+        <span className="font-mono tracking-normal normal-case">masked before the model</span>
       </figcaption>
       <ol className="relative grid gap-4">
         <span aria-hidden className="absolute top-4 bottom-4 left-[15px] w-px bg-line-strong" />
@@ -119,7 +119,7 @@ function DataPath({ className }: { className?: string }) {
         <Step icon={<ScanEye />} title="PII redaction" meta="2 entities masked" highlight>
           <Token>[PERSON_1]</Token> · salary <Token>[AMOUNT_1]</Token>
         </Step>
-        <Step icon={<Cpu />} title="Local model" meta="llama3 · Ollama">
+        <Step icon={<Cpu />} title="Open model" meta="Qwen · Llama · Mistral">
           answers without ever seeing the raw values
         </Step>
       </ol>
