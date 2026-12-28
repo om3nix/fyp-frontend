@@ -10,13 +10,15 @@ import { Pagination } from '@/components/ui/pagination';
 import { Select } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { useCan, useWorkspace } from '@/features/workspaces/workspace-context';
+import { useDocumentTitle } from '@/lib/hooks';
 import { runsApi, runKeys } from '@/lib/api/runs';
 import { RUN_STATUSES, statusLabel } from '@/lib/runs/state';
 import type { RunStatus } from '@/lib/runs/types';
 import { LiveConnection, RunNavigation, RunStatusBadge } from './run-bits';
 
 export function RunsPage() {
-  const ws = useWorkspace(); const can = useCan(); const params = useParams(); const [search] = useSearchParams();
+  const ws = useWorkspace(); const can = useCan();
+  useDocumentTitle('Runs'); const params = useParams(); const [search] = useSearchParams();
   const workflowId = params.workflowId ?? search.get('workflowId') ?? undefined;
   const [page, setPage] = useState(1); const [scope, setScope] = useState<'mine' | 'all'>('mine'); const [status, setStatus] = useState<RunStatus | 'all'>('all');
   const effectiveScope = can('workflow:read_all') ? scope : 'mine';

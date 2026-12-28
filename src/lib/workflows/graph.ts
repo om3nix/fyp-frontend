@@ -49,7 +49,7 @@ export function defaultNodeData(type: WorkflowNodeType): Record<string, unknown>
     case 'retrieval': return { query: '{{input.input}}', topK: 5 };
     case 'condition': return { rules: [{ id: 'match', value: '{{input.input}}', operator: 'is_not_empty' }] };
     case 'supervisor': return { strategy: 'round_robin', maxRounds: 3 };
-    case 'approval': return { message: 'Please review this request: {{input.input}}', onTimeout: 'reject', allowSelfApproval: false };
+    case 'approval': return { message: 'Please review this request before the run continues.', onTimeout: 'reject', allowSelfApproval: false };
     case 'output': return {};
   }
 }

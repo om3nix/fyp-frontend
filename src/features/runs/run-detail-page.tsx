@@ -13,6 +13,7 @@ import { Callout } from '@/components/ui/callout';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { useCan, useWorkspace } from '@/features/workspaces/workspace-context';
+import { useDocumentTitle } from '@/lib/hooks';
 import { useRealtime } from '@/features/realtime/realtime-context';
 import { call, workspacePath } from '@/lib/api/client';
 import { runsApi, runKeys } from '@/lib/api/runs';
@@ -24,6 +25,7 @@ import { RunContent } from './run-content';
 
 export function RunDetailPage() {
   const { runId = '' } = useParams(); const ws = useWorkspace(); const can = useCan();
+  useDocumentTitle(`Run ${runId.slice(0, 8)}`);
   const { session, journal } = useRealtime();
   const query = useQuery({ queryKey: runKeys.detail(ws.id, runId), queryFn: async ({ signal }) => { const mark = journal.mark(); return journal.merge(await runsApi.detail(ws.id, runId, signal), mark); }, enabled: can('workflow:read'), refetchInterval: query => query.state.data && isRunActive(query.state.data.status) ? 30_000 : false });
   useEffect(() => can('workflow:read') ? session?.watch(runId) : undefined, [session, runId, can]);

@@ -10,12 +10,14 @@ import { Card } from '@/components/ui/card';
 import { Pagination } from '@/components/ui/pagination';
 import { Spinner } from '@/components/ui/spinner';
 import { useCan, useWorkspace } from '@/features/workspaces/workspace-context';
+import { useDocumentTitle } from '@/lib/hooks';
 import { runsApi, runKeys } from '@/lib/api/runs';
 import { runErrorText } from '@/lib/runs/state';
 import { RunNavigation, RunStatusBadge } from './run-bits';
 
 export function DeadLettersPage() {
-  const ws = useWorkspace(); const can = useCan(); const [page, setPage] = useState(1);
+  const ws = useWorkspace(); const can = useCan();
+  useDocumentTitle('Dead letters'); const [page, setPage] = useState(1);
   const query = useQuery({ queryKey: [...runKeys.deadLetters(ws.id), page], queryFn: ({ signal }) => runsApi.deadLetters(ws.id, page, signal), enabled: can('workflow:update') });
   if (!can('workflow:update')) return <NoAccessState permissions={['workflow:update']} workspaceName={ws.name} />;
   return <div className="grid gap-6"><PageHeader overline="Recovery" title="Dead letters" description="Permanently failed steps, without their content. Fix the cause before resuming a failed or timed-out run." actions={<RunNavigation />} />

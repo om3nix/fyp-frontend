@@ -181,6 +181,8 @@ function WorkflowEditor({ source }: { source: Workflow }) {
     const graph = draftRef.current.graph;
     if (graph.nodes.length >= 50 || (!descriptor.multiple && graph.nodes.some((node) => node.type === descriptor.type))) return;
     const position = at ?? (flow ? flow.screenToFlowPosition({ x: window.innerWidth * 0.5, y: window.innerHeight * 0.43 }) : { x: 220 + graph.nodes.length * 40, y: 160 + graph.nodes.length * 30 });
+    // A clicked (not dropped) step always starts mid-canvas: move it below whatever is already there.
+    if (!at) while (graph.nodes.some(({ position: other }) => other && Math.abs(other.x - position.x) < 230 && Math.abs(other.y - position.y) < 130)) position.y += 40;
     const node: GraphNode = { id: nextNodeId(descriptor.type, graph.nodes), type: descriptor.type, position, data: defaultNodeData(descriptor.type) };
     editGraph({ ...graph, nodes: [...graph.nodes, node] }); setSelection({ nodeId: node.id }); setPanel('properties'); setShowPalette(false);
   };

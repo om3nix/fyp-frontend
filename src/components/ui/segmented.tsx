@@ -33,7 +33,7 @@ export function Segmented<T extends string>({
       onValueChange={(next) => next && onValueChange(next as T)}
       aria-label={ariaLabel}
       className={cn(
-        'scrollbar-thin inline-flex max-w-full shrink-0 items-center gap-0.5 overflow-x-auto rounded-lg border border-line bg-well p-0.5',
+        'scrollbar-thin inline-flex max-w-full shrink-0 items-center gap-0.5 overflow-x-auto overflow-y-hidden rounded-lg border border-line bg-well p-0.5',
         className,
       )}
     >

@@ -12,12 +12,14 @@ import { Field } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useCan, useWorkspace } from '@/features/workspaces/workspace-context';
+import { useDocumentTitle } from '@/lib/hooks';
 import { runsApi, runKeys } from '@/lib/api/runs';
 import type { ApprovalItem } from '@/lib/runs/types';
 import { LiveConnection, RunNavigation } from './run-bits';
 
 export function ApprovalsPage() {
-  const ws = useWorkspace(); const can = useCan(); const client = useQueryClient();
+  const ws = useWorkspace(); const can = useCan();
+  useDocumentTitle('Approvals'); const client = useQueryClient();
   const [target, setTarget] = useState<{ item: ApprovalItem; decision: 'approve' | 'reject' } | null>(null);
   const [comment, setComment] = useState(''); const [pending, setPending] = useState(false); const [error, setError] = useState<unknown>(null);
   const query = useQuery({ queryKey: runKeys.approvals(ws.id), queryFn: ({ signal }) => runsApi.approvals(ws.id, signal), enabled: can('workflow:approve'), refetchInterval: 60_000, gcTime: 0 });

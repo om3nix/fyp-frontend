@@ -108,7 +108,7 @@ export const lastSequence = (messages: readonly Pick<Message, 'sequence'>[]): nu
 /** "New conversation" until the server derives a title from the first question. */
 export function conversationTitle(conversation: Pick<Conversation, 'title' | 'isOwner'>): string {
   if (conversation.title) return conversation.title;
-  return conversation.isOwner ? 'New conversation' : 'Untitled (title could not be masked)';
+  return conversation.isOwner ? 'New conversation' : 'Untitled conversation';
 }
 
 // ── Polite announcements (§5 "Announce streaming politely") ─────────────────
