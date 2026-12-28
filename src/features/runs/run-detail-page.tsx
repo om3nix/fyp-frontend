@@ -88,7 +88,7 @@ function RunGraph({ run, onSelect }: { run: RunDetail; onSelect: (id: string) =>
     const taken = run.steps.some(step => step.nodeId === edge.source && step.handles.includes(edge.sourceHandle ?? 'out'));
     return { id: edge.id, source: edge.source, target: edge.target, label: edge.sourceHandle ?? 'out', animated: isRunActive(run.status) && taken, style: { stroke: taken ? '#36846a' : '#d4d0c7', strokeWidth: taken ? 2 : 1 } };
   });
-  return <div className="hidden h-72 overflow-hidden rounded-xl border border-line bg-[#fbfaf7] sm:block" aria-label="Workflow execution graph"><ReactFlow nodes={nodes} edges={edges} fitView nodesDraggable={false} nodesConnectable={false} onNodeClick={(_, node) => { const step = run.steps.filter(step => step.nodeId === node.id).sort((a, b) => b.iteration - a.iteration)[0]; if (step) onSelect(step.id); }}><Background /><Controls showInteractive={false} /></ReactFlow></div>;
+  return <div className="hidden h-96 overflow-hidden rounded-xl border border-line bg-[#fbfaf7] sm:block" aria-label="Workflow execution graph"><ReactFlow nodes={nodes} edges={edges} fitView minZoom={0.2} nodesDraggable={false} nodesConnectable={false} onNodeClick={(_, node) => { const step = run.steps.filter(step => step.nodeId === node.id).sort((a, b) => b.iteration - a.iteration)[0]; if (step) onSelect(step.id); }}><Background /><Controls showInteractive={false} /></ReactFlow></div>;
 }
 function RunTracePanel({ runId }: { runId: string }) {
   const ws = useWorkspace(); const trace = useQuery({ queryKey: ['ws', ws.id, 'run-trace', runId], queryFn: ({ signal }) => runsApi.trace(ws.id, runId, signal), gcTime: 0 });
