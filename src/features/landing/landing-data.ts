@@ -2,7 +2,10 @@
 
 export interface Example {
   kind: string;
-  colour: string;
+  tint: string;
+  workspace: string;
+  agent: string;
+  recent: string[];
   file: string;
   title: string;
   /** Paragraphs of the document. The one at `source` is what the answer rests on. */
@@ -16,7 +19,10 @@ export interface Example {
 export const EXAMPLES: Example[] = [
   {
     kind: 'University',
-    colour: '#17396b',
+    tint: '#6ea8ff',
+    workspace: 'Northfield University',
+    agent: 'Student helpdesk',
+    recent: ['Exam dates', 'Hostel rules'],
     file: 'academic-regulations.pdf',
     title: 'Course registration and withdrawal',
     text: [
@@ -25,13 +31,16 @@ export const EXAMPLES: Example[] = [
       'After week 10, withdrawal needs the approval of the dean and a documented reason.',
     ],
     source: 1,
-    asker: 'A student asks',
+    asker: 'A student',
     question: 'It’s week 9. Can I still drop Calculus without hurting my GPA?',
     answer: 'Yes. You can withdraw until the end of week 10. It will show as a W on your transcript and won’t count towards your GPA.',
   },
   {
     kind: 'Hospital',
-    colour: '#0a5a5c',
+    tint: '#3fd0bd',
+    workspace: 'City Hospital',
+    agent: 'Ward assistant',
+    recent: ['Visiting hours', 'Glove stock'],
     file: 'ward-procedures.docx',
     title: 'Storage of vaccines',
     text: [
@@ -40,13 +49,16 @@ export const EXAMPLES: Example[] = [
       'The pharmacist decides whether the stock can be used and signs the incident form.',
     ],
     source: 1,
-    asker: 'A nurse asks',
+    asker: 'A nurse',
     question: 'The vaccine fridge is reading 11 degrees. What do I do?',
     answer: 'Move the vaccines to the backup unit, label them “do not use”, and call the pharmacy. Don’t give any dose until the pharmacist has decided.',
   },
   {
     kind: 'Law firm',
-    colour: '#6b1a2b',
+    tint: '#ff7f8c',
+    workspace: 'Malik & Shah',
+    agent: 'Contracts agent',
+    recent: ['Lease renewal', 'Notice periods'],
     file: 'supply-agreement.pdf',
     title: 'Term and termination',
     text: [
@@ -55,13 +67,16 @@ export const EXAMPLES: Example[] = [
       '7.3 Sums already due on the date of termination remain payable.',
     ],
     source: 1,
-    asker: 'An associate asks',
+    asker: 'An associate',
     question: 'Can our client get out of the supply contract early?',
     answer: 'Yes, under clause 7.2, with 60 days’ written notice. Anything already due by then still has to be paid.',
   },
   {
     kind: 'Bank',
-    colour: '#15482f',
+    tint: '#6fdc97',
+    workspace: 'Harbour Bank',
+    agent: 'Branch operations',
+    recent: ['Cheque limits', 'Form R-4'],
     file: 'branch-operations-manual.pdf',
     title: 'Dormant accounts',
     text: [
@@ -70,13 +85,16 @@ export const EXAMPLES: Example[] = [
       'Staff must not reactivate an account by phone or email.',
     ],
     source: 1,
-    asker: 'A teller asks',
+    asker: 'A teller',
     question: 'A customer’s account has gone dormant. How do we reopen it?',
     answer: 'They need to come to a branch with their original identity card and sign form R-4. There’s no fee, and it can’t be done by phone or email.',
   },
   {
     kind: 'Factory',
-    colour: '#a8440b',
+    tint: '#ffa15c',
+    workspace: 'Delta Pressing',
+    agent: 'Maintenance agent',
+    recent: ['E12 on press 1', 'Oil change'],
     file: 'press-line-maintenance.md',
     title: 'Error codes, hydraulic press',
     text: [
@@ -85,13 +103,16 @@ export const EXAMPLES: Example[] = [
       'E21: motor over temperature. Allow 30 minutes to cool.',
     ],
     source: 1,
-    asker: 'An operator asks',
+    asker: 'An operator',
     question: 'Press 3 stopped with E17. What’s wrong with it?',
     answer: 'E17 means low oil pressure. Lock out the power first, then check the oil level and the filter. If the filter is dark, replace it.',
   },
   {
     kind: 'Shop',
-    colour: '#7a2450',
+    tint: '#ff8fc7',
+    workspace: 'Corner Clothing',
+    agent: 'Shop floor agent',
+    recent: ['Sale dates', 'Gift cards'],
     file: 'returns-policy.txt',
     title: 'Returns and exchanges',
     text: [
@@ -100,7 +121,7 @@ export const EXAMPLES: Example[] = [
       'Sale items can be exchanged for another size only.',
     ],
     source: 1,
-    asker: 'A shop assistant asks',
+    asker: 'A shop assistant',
     question: 'The customer has lost the receipt. Can I give the money back?',
     answer: 'No cash refund without a receipt. You can offer an exchange, or store credit at today’s price.',
   },
