@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { chainHashes, LOG, READERS } from './landing-data';
+import { chainHashes, EXAMPLES, LOG } from './landing-data';
 
 describe('landing page demos', () => {
   it('breaks every seal from the altered record onwards, and none before it', async () => {
@@ -9,8 +9,10 @@ describe('landing page demos', () => {
     expect(stored.map((hash, i) => hash === altered[i])).toEqual([true, true, false, false, false]);
   });
 
-  it('shows payroll only to the people the product shows it to', () => {
-    const allowed = READERS.filter((reader) => reader.passage.includes('salary')).map((reader) => reader.role);
-    expect(allowed).toEqual(['HR manager', 'Owner']);
+  it('points every answer at a passage that exists, in a file type the product accepts', () => {
+    for (const example of EXAMPLES) {
+      expect(example.text[example.source], example.kind).toBeTruthy();
+      expect(example.file).toMatch(/\.(pdf|docx|txt|md)$/);
+    }
   });
 });

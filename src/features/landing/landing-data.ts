@@ -1,32 +1,119 @@
-/** Content for the landing page demos. It mirrors the seeded Acme sample workspace; nobody here is real. */
+/** Content for the landing page demos. Every organisation, person and document here is made up. */
+
+export interface Example {
+  kind: string;
+  colour: string;
+  file: string;
+  title: string;
+  /** Paragraphs of the document. The one at `source` is what the answer rests on. */
+  text: string[];
+  source: number;
+  asker: string;
+  question: string;
+  answer: string;
+}
+
+export const EXAMPLES: Example[] = [
+  {
+    kind: 'University',
+    colour: '#17396b',
+    file: 'academic-regulations.pdf',
+    title: 'Course registration and withdrawal',
+    text: [
+      'Students may add or drop a course without penalty until the end of week 2.',
+      'A student may withdraw from a course until the end of week 10. The course stays on the transcript with grade W and doesn’t affect the GPA.',
+      'After week 10, withdrawal needs the approval of the dean and a documented reason.',
+    ],
+    source: 1,
+    asker: 'A student asks',
+    question: 'It’s week 9. Can I still drop Calculus without hurting my GPA?',
+    answer: 'Yes. You can withdraw until the end of week 10. It will show as a W on your transcript and won’t count towards your GPA.',
+  },
+  {
+    kind: 'Hospital',
+    colour: '#0a5a5c',
+    file: 'ward-procedures.docx',
+    title: 'Storage of vaccines',
+    text: [
+      'Vaccines are kept between 2 and 8 °C. The ward nurse records the temperature twice a day.',
+      'If the refrigerator goes above 8 °C, move the stock to the backup unit, label it “do not use” and call the pharmacy before giving any dose.',
+      'The pharmacist decides whether the stock can be used and signs the incident form.',
+    ],
+    source: 1,
+    asker: 'A nurse asks',
+    question: 'The vaccine fridge is reading 11 degrees. What do I do?',
+    answer: 'Move the vaccines to the backup unit, label them “do not use”, and call the pharmacy. Don’t give any dose until the pharmacist has decided.',
+  },
+  {
+    kind: 'Law firm',
+    colour: '#6b1a2b',
+    file: 'supply-agreement.pdf',
+    title: 'Term and termination',
+    text: [
+      '7.1 This Agreement runs for twenty-four (24) months from the Effective Date.',
+      '7.2 Either party may end this Agreement at any time by giving sixty (60) days’ written notice to the other.',
+      '7.3 Sums already due on the date of termination remain payable.',
+    ],
+    source: 1,
+    asker: 'An associate asks',
+    question: 'Can our client get out of the supply contract early?',
+    answer: 'Yes, under clause 7.2, with 60 days’ written notice. Anything already due by then still has to be paid.',
+  },
+  {
+    kind: 'Bank',
+    colour: '#15482f',
+    file: 'branch-operations-manual.pdf',
+    title: 'Dormant accounts',
+    text: [
+      'An account with no customer transaction for 12 months is marked dormant.',
+      'To reactivate it, the account holder visits any branch with their original identity card and signs form R-4. No fee is charged.',
+      'Staff must not reactivate an account by phone or email.',
+    ],
+    source: 1,
+    asker: 'A teller asks',
+    question: 'A customer’s account has gone dormant. How do we reopen it?',
+    answer: 'They need to come to a branch with their original identity card and sign form R-4. There’s no fee, and it can’t be done by phone or email.',
+  },
+  {
+    kind: 'Factory',
+    colour: '#a8440b',
+    file: 'press-line-maintenance.md',
+    title: 'Error codes, hydraulic press',
+    text: [
+      'E12: door sensor open. Close the guard and reset.',
+      'E17: oil pressure low. Stop the press, lock out the power, then check the level and the filter. Replace the filter if it is dark.',
+      'E21: motor over temperature. Allow 30 minutes to cool.',
+    ],
+    source: 1,
+    asker: 'An operator asks',
+    question: 'Press 3 stopped with E17. What’s wrong with it?',
+    answer: 'E17 means low oil pressure. Lock out the power first, then check the oil level and the filter. If the filter is dark, replace it.',
+  },
+  {
+    kind: 'Shop',
+    colour: '#7a2450',
+    file: 'returns-policy.txt',
+    title: 'Returns and exchanges',
+    text: [
+      'Items can be returned within 14 days with the receipt.',
+      'Without a receipt, offer an exchange or store credit at today’s price. Don’t refund cash.',
+      'Sale items can be exchanged for another size only.',
+    ],
+    source: 1,
+    asker: 'A shop assistant asks',
+    question: 'The customer has lost the receipt. Can I give the money back?',
+    answer: 'No cash refund without a receipt. You can offer an exchange, or store credit at today’s price.',
+  },
+];
 
 export const APPROVAL_LIMIT = 50_000;
 
-interface Reader {
-  role: string;
-  file: string;
-  level: 'Confidential' | 'Internal';
-  passage: string;
-  note: string;
-}
-
-const PAYROLL = {
-  file: 'hr-salary-records.txt',
-  level: 'Confidential',
-  passage: 'Employee: Ayesha Raza\nDesignation: HR Business Partner\nMonthly salary: PKR 950,000',
-} as const;
-
-const HANDBOOK = {
-  file: 'company-handbook.md',
-  level: 'Internal',
-  passage: 'Key contacts\nHR Business Partner: Ayesha Raza\nayesha.raza@acme.test',
-} as const;
-
-export const READERS: Reader[] = [
-  { role: 'HR manager', ...PAYROLL, note: 'HR has been given the payroll folder and is cleared for confidential files.' },
-  { role: 'Owner', ...PAYROLL, note: 'The owner can open every folder in the workspace.' },
-  { role: 'Administrator', ...HANDBOOK, note: 'The administrator gets the contact list. Nobody has opened the payroll folder to them.' },
-  { role: 'Employee', ...HANDBOOK, note: 'An employee gets the contact list, and nothing that hints at a payroll file.' },
+/** A record seen three ways: [label, real value, what the model receives]. */
+export const RECORD: [label: string, value: string, placeholder: string][] = [
+  ['Name', 'Ayesha Raza', 'PERSON_1'],
+  ['Phone', '+92 300 1234567', 'PHONE_NUMBER_1'],
+  ['Email', 'ayesha.raza@acme.test', 'EMAIL_ADDRESS_1'],
+  ['Identity card', '35202-1234567-8', 'PK_CNIC_1'],
 ];
 
 export interface LogRecord {
@@ -35,10 +122,10 @@ export interface LogRecord {
 }
 
 export const LOG: LogRecord[] = [
-  { who: 'Owner', action: 'Uploaded travel-policy.md' },
-  { who: 'Employee', action: 'Requested a trip costing PKR 90,000' },
-  { who: 'Administrator', action: 'Approved a trip costing PKR 90,000' },
-  { who: 'Travel agent', action: 'Answered from travel-policy.md' },
+  { who: 'Owner', action: 'Uploaded purchasing-policy.pdf' },
+  { who: 'Employee', action: 'Asked to buy a laptop for PKR 90,000' },
+  { who: 'Manager', action: 'Approved PKR 90,000' },
+  { who: 'Purchasing agent', action: 'Emailed the decision to the employee' },
   { who: 'Owner', action: 'Exported the audit log' },
 ];
 
