@@ -23,6 +23,11 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <Splash />,
     children: [
       { index: true, element: <RootRedirect /> },
+      {
+        // The same front page, reachable while signed in.
+        path: 'welcome',
+        lazy: () => import('@/features/landing/landing-page').then((m) => ({ Component: m.LandingPage })),
+      },
 
       {
         // Public diagnostics: the three health probes, on demand (P1-API-27–29).

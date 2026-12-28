@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Navigate, Outlet, useLocation, useSearchParams } from 'react-router';
 import { Splash } from '@/components/feedback/global-states';
 import { ErrorState } from '@/components/feedback/states';
@@ -83,13 +83,20 @@ export function PublicOnly() {
   return <Outlet />;
 }
 
-/** "/" → the right place for whoever is visiting. */
+const LandingPage = lazy(() => import('@/features/landing/landing-page').then((m) => ({ default: m.LandingPage })));
+
+/** "/" → the workspace for people who are signed in, the front page for everyone else. */
 export function RootRedirect() {
   const status = useSession((state) => state.status);
   const me = useQuery({ ...meQuery, enabled: status === 'authenticated' });
 
   if (status === 'restoring') return <Splash />;
-  if (status === 'unauthenticated') return <Navigate to="/auth/sign-in" replace />;
+  if (status === 'unauthenticated')
+    return (
+      <Suspense fallback={<Splash />}>
+        <LandingPage />
+      </Suspense>
+    );
   if (me.isPending) return <Splash />;
   return <Navigate to={defaultLanding(me.data)} replace />;
 }
