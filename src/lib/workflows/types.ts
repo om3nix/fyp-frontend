@@ -24,4 +24,11 @@ export interface WorkflowSummary {
 }
 export interface Workflow extends WorkflowSummary { definition: WorkflowVersion }
 export interface ListWorkflowsParams { search?: string; status?: WorkflowStatus; page?: number; limit?: number }
+export interface AssistantTurn { role: 'user' | 'assistant'; content: string }
+/** An agent the assistant's workflow needs that does not exist yet; `id` stands in for it in the graph. */
+export interface ProposedAgent { id: string; name: string; role: string; instructions: string; knowledgeBaseIds: string[] }
+export interface WorkflowAssistance {
+  reply: string; graph: WorkflowGraph | null; newAgents: ProposedAgent[]; missing: string[];
+  valid: boolean; errors: GraphIssue[]; warnings: GraphIssue[]; model: string; usage: { promptTokens: number; completionTokens: number };
+}
 export interface SaveDefinitionInput { graph: WorkflowGraph; settings?: WorkflowSettings; changeNote?: string; expectedVersion: number }

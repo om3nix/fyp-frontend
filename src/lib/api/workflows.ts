@@ -1,5 +1,5 @@
 import { call, callPaginated, workspacePath } from './client';
-import type { ListWorkflowsParams, NodeTypeDescriptor, SaveDefinitionInput, ValidationReport, Workflow, WorkflowGraph, WorkflowSettings, WorkflowSummary, WorkflowVersion } from '@/lib/workflows/types';
+import type { AssistantTurn, ListWorkflowsParams, NodeTypeDescriptor, SaveDefinitionInput, ValidationReport, Workflow, WorkflowAssistance, WorkflowGraph, WorkflowSettings, WorkflowSummary, WorkflowVersion } from '@/lib/workflows/types';
 
 const pathFor = (workspaceId: string, suffix = '') => workspacePath(workspaceId, `/workflows${suffix}`);
 const id = encodeURIComponent;
@@ -17,6 +17,11 @@ export const workflowsApi = {
   validate(workspaceId: string, graph: WorkflowGraph, signal?: AbortSignal) {
     const [path, scope] = pathFor(workspaceId, '/validate');
     return call<ValidationReport>(path, { ...scope, method: 'POST', body: { graph }, signal, timeoutMs: 35_000 });
+  },
+  /** Designs a workflow from words. Saves nothing. The server allows a generation 300 s. */
+  assist(workspaceId: string, body: { prompt: string; graph?: WorkflowGraph; history?: AssistantTurn[] }, signal?: AbortSignal) {
+    const [path, scope] = pathFor(workspaceId, '/assist');
+    return call<WorkflowAssistance>(path, { ...scope, method: 'POST', body, signal, timeoutMs: 310_000 });
   },
   create(workspaceId: string, body: { name: string; description?: string; graph?: WorkflowGraph; settings?: WorkflowSettings }) {
     const [path, scope] = pathFor(workspaceId);
